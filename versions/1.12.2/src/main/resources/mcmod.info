@@ -1,0 +1,10 @@
+[
+  {
+    "modid": "building_wand",
+    "name": "Building Wand",
+    "description": "Standalone construction wand based on HBM's construction wand.",
+    "version": "1.0.0",
+    "mcversion": "1.12.2",
+    "authorList": ["valik1286"]
+  }
+]

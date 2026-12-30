@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "building_wand",
+	"version": "${version}",
+	"name": "Building Wand",
+	"description": "A standalone construction wand based on HBM's construction wand.",
+	"authors": [
+		"valik1286"
+	],
+	"contact": {
+		"homepage": "https://github.com/valik1286/BuldingmodV",
+		"sources": "https://github.com/valik1286/BuldingmodV"
+	},
+	"license": "LGPL-3.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.valik1286.buildingwand.BuildingWandMod"
+		],
+		"client": []
+	},
+	"depends": {
+		"fabricloader": ">=0.14.24",
+		"minecraft": "~1.19.2",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}
