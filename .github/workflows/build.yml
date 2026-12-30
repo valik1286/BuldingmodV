@@ -9,6 +9,43 @@ permissions:
   contents: write
 
 jobs:
+  build-old:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Forge 1.16.2
+            dir: versions/1.16.2
+            java: "11"
+          - name: Forge 1.12.2
+            dir: versions/1.12.2
+            java: "8"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        working-directory: ${{ matrix.dir }}
+        run: ./gradlew build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.dir }}/build/libs/*.jar
+          if-no-files-found: error
+
   build-modern:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
